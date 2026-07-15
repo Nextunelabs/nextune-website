@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { navLinks } from "@/data/site";
+import { navLinks, productLinks } from "@/data/site";
 import { CTAButton } from "./CTAButton";
 
 export function Header() {
@@ -19,13 +19,45 @@ export function Header() {
         </Link>
         <nav className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-bold text-[#303849] transition hover:text-[#4f5cf6]"
-            >
-              {link.label}
-            </Link>
+            link.label === "Products" ? (
+              <div key={link.href} className="group relative py-7">
+                <Link
+                  href={link.href}
+                  className="inline-flex items-center gap-1 text-sm font-bold text-[#303849] transition hover:text-[#4f5cf6]"
+                >
+                  {link.label}
+                  <span className="text-xs text-[#8b96a8] transition group-hover:rotate-180">v</span>
+                </Link>
+                <div className="invisible absolute left-1/2 top-full w-[620px] -translate-x-1/2 translate-y-3 rounded-[24px] border border-[#e4ebf5] bg-white p-4 opacity-0 shadow-[0_28px_80px_rgba(15,23,42,0.14)] transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {productLinks.map((product) => (
+                      <Link
+                        key={product.href}
+                        href={product.href}
+                        className="rounded-2xl border border-transparent p-5 transition hover:border-[#d9e4ff] hover:bg-[#f7fbff]"
+                      >
+                        <p className="text-xs font-black uppercase tracking-[0.2em] text-[#4f5cf6]">
+                          {product.eyebrow}
+                        </p>
+                        <h3 className="mt-3 text-lg font-black text-[#10141d]">{product.name}</h3>
+                        <p className="mt-2 text-sm leading-6 text-[#5c6678]">{product.description}</p>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="mt-3 rounded-2xl bg-[#f8fafc] px-5 py-4 text-sm font-semibold text-[#5c6678]">
+                    SaaS products built by Nextune Technologies for smarter operations.
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm font-bold text-[#303849] transition hover:text-[#4f5cf6]"
+              >
+                {link.label}
+              </Link>
+            )
           ))}
         </nav>
         <div className="hidden lg:block">
@@ -38,13 +70,30 @@ export function Header() {
           </summary>
           <div className="absolute right-0 mt-3 w-72 rounded-2xl border border-[#e4ebf5] bg-white p-3 shadow-[0_24px_60px_rgba(15,23,42,0.14)]">
             {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block rounded-xl px-4 py-3 text-sm font-bold text-[#303849] hover:bg-[#f2f7ff] hover:text-[#4f5cf6]"
-              >
-                {link.label}
-              </Link>
+              link.label === "Products" ? (
+                <div key={link.href} className="rounded-xl px-4 py-3">
+                  <p className="text-sm font-black text-[#303849]">{link.label}</p>
+                  <div className="mt-2 space-y-2">
+                    {productLinks.map((product) => (
+                      <Link
+                        key={product.href}
+                        href={product.href}
+                        className="block rounded-lg bg-[#f8fafc] px-3 py-2 text-sm font-bold text-[#5c6678] hover:bg-[#eef6ff] hover:text-[#4f5cf6]"
+                      >
+                        {product.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="block rounded-xl px-4 py-3 text-sm font-bold text-[#303849] hover:bg-[#f2f7ff] hover:text-[#4f5cf6]"
+                >
+                  {link.label}
+                </Link>
+              )
             ))}
             <CTAButton href="/contact" className="mt-3 w-full">
               Start Free Trial

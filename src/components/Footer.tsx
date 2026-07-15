@@ -12,7 +12,10 @@ const columns = [
   },
   {
     title: "Products",
-    links: [["Visitor Pro", "/product"]],
+    links: [
+      ["Visitor Pro", "/product"],
+      ["Nextune Score", "/nextune-score"],
+    ],
   },
   {
     title: "Support",

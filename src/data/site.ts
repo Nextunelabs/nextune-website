@@ -1,9 +1,26 @@
 export const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Product", href: "/product" },
+  { label: "Products", href: "/product" },
   { label: "Pricing", href: "/pricing" },
   { label: "Resources", href: "/resources" },
   { label: "Contact", href: "/contact" },
+];
+
+export const productLinks = [
+  {
+    name: "Visitor Pro",
+    href: "/product",
+    eyebrow: "Workplace management",
+    description:
+      "Digitize visitor check-ins, badge printing, host notifications, and front-desk security.",
+  },
+  {
+    name: "Nextune Score",
+    href: "/nextune-score",
+    eyebrow: "Sports scoring platform",
+    description:
+      "Manage tournament and match scores for badminton, football, and cricket with rule-aware workflows.",
+  },
 ];
 
 export const visitorFeatures = [
